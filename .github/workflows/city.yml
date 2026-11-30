@@ -1,0 +1,17 @@
+name: release-apk
+on: [workflow_dispatch, push]
+permissions:
+  contents: write
+jobs:
+  apk:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Publish APK
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          base64 -d city.b64 > city-rush-v1.0.0.apk
+          sha256sum city-rush-v1.0.0.apk
+          gh release delete v1.0.0 --yes --cleanup-tag --repo ${{ github.repository }} || true
+          gh release create v1.0.0 city-rush-v1.0.0.apk --title "City Rush v1.0.0" --notes "لعبة City Rush - تطوير محمد الأشقر. مجانية." --repo ${{ github.repository }}
