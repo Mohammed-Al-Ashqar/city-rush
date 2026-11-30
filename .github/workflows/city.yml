@@ -1,5 +1,8 @@
 name: release-apk
-on: [workflow_dispatch, push]
+on:
+  push:
+    paths:
+      - city2.b64
 permissions:
   contents: write
 jobs:
@@ -11,7 +14,7 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
-          base64 -d city.b64 > city-rush-v1.0.0.apk
-          sha256sum city-rush-v1.0.0.apk
-          gh release delete v1.0.0 --yes --cleanup-tag --repo ${{ github.repository }} || true
-          gh release create v1.0.0 city-rush-v1.0.0.apk --title "City Rush v1.0.0" --notes "لعبة City Rush - تطوير محمد الأشقر. مجانية." --repo ${{ github.repository }}
+          base64 -d city2.b64 > city-rush-v1.1.0.apk
+          sha256sum city-rush-v1.1.0.apk
+          gh release delete v1.1.0 --yes --cleanup-tag --repo ${{ github.repository }} || true
+          gh release create v1.1.0 city-rush-v1.1.0.apk --title "City Rush v1.1.0" --notes $'ما الجديد:\n- شخصيات واقعية\n- أجواء مدينة ممطرة واقعية مع أصوات المطر\n\nتطوير محمد الأشقر. مجانية.' --repo ${{ github.repository }}
